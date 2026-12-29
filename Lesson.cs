@@ -44,5 +44,37 @@ namespace Rating
             WeekDay = weekDay;
             GroupNumber = groupNumber;
         }
+
+        public string ToFileString()
+        {
+            return $"{Label};{Number};{WeekNumber};{(int)WeekDay};{GroupNumber}";
+        }
+
+        public override string ToString()
+        {
+            string week;
+            switch (WeekNumber)
+            {
+                case 0: week = "каждую неделю"; break;
+                case 1: week = "первая неделя"; break;
+                case 2: week = "вторая неделя"; break;
+                default: week = "?"; break;
+            }
+
+            string day;
+            switch (WeekDay)
+            {
+                case WeekDay.Monday: day = "понедельник"; break;
+                case WeekDay.Tuesday: day = "вторник"; break;
+                case WeekDay.Wednesday: day = "среда"; break;
+                case WeekDay.Thursday: day = "четверг"; break;
+                case WeekDay.Friday: day = "пятница"; break;
+                case WeekDay.Saturday: day = "суббота"; break;
+                case WeekDay.Sunday: day = "воскресенье"; break;
+                default: day = "?"; break;
+            }
+
+            return day + ": "+ Number + " пара - " + Label + ", " + GroupNumber + " группа (" + week + ")";
+        }
     }
 }
